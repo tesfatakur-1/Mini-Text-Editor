@@ -1,0 +1,18 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug Mini Text Editor",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/mini_text_editor.exe",
+      "args": [],
+      "stopAtEntry": false,
+      "cwd": "${workspaceFolder}",
+      "environment": [],
+      "externalConsole": false,
+      "MIMode": "gdb",
+      "preLaunchTask": "Build Mini Text Editor (g++)"
+    }
+  ]
+}

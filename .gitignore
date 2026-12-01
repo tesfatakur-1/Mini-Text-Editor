@@ -1,0 +1,25 @@
+# Compiled binaries and build directories
+build/
+out/
+*.exe
+*.out
+*.obj
+*.o
+*.pdb
+*.ilk
+mini_text_editor
+test_editor
+
+# CMake artifacts
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+CTestTestfile.cmake
+Testing/
+
+# Temporary test files
+test_temp_doc.txt
+
+# OS files
+.DS_Store
+Thumbs.db
