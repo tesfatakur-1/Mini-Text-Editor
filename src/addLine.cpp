@@ -3,7 +3,8 @@
 #include <string>
 #include "addLine.h"
 #include "LineList.h"
-#include "Utils.h"
+#include "utils.h"
+#include "history.h"
 using namespace std;
 
 void addLine() {
@@ -19,6 +20,7 @@ void addLine() {
         cout << "Type your line: ";
         getline(cin, text);
         lines.addAtEnd(text);
+        recordAction(INSERT_LINE, lines.size(), "", text, newGroupId());
         cout << "Line added." << endl;
     }
     else if (option == 2) {
@@ -28,6 +30,7 @@ void addLine() {
         cout << "Type your line: ";
         getline(cin, text);
         if (lines.insertAt(pos, text)) {
+            recordAction(INSERT_LINE, pos, "", text, newGroupId());
             cout << "Line inserted." << endl;
         } else {
             cout << "Invalid line number." << endl;
@@ -51,8 +54,10 @@ void addLine() {
             } else {
                 string line;
                 int added = 0;
+                int group = newGroupId();                // one undo removes the whole file
                 while (getline(file, line)) {
                     lines.insertAt(pos + added, line);   // each new line goes after the previous one
+                    recordAction(INSERT_LINE, pos + added, "", line, group);
                     added++;
                 }
                 cout << added << " lines added starting at line " << pos << "." << endl;

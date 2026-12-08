@@ -1,0 +1,8 @@
+Data structures help us organize information.
+A program stores its data in memory.
+The project uses a linked list for the lines.
+Stacks make the undo and redo features possible.
+A trie gives fast word suggestions.
+Every process in the editor works on the same document.
+Sorting arranges the lines in a new order.
+Good software is simple and easy to test.

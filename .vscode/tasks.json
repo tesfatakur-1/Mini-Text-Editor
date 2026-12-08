@@ -1,37 +1,66 @@
 {
-  "version": "2.0.0",
-  "tasks": [
-    {
-      "label": "Build Mini Text Editor (g++)",
-      "type": "shell",
-      "command": "g++",
-      "args": [
-        "-std=c++17",
-        "-Wall",
-        "-Wextra",
-        "-g",
-        "-Iinclude",
-        "src/main.cpp",
-        "src/DoublyLinkedList.cpp",
-        "src/UndoRedoStack.cpp",
-        "src/Trie.cpp",
-        "src/TextEditor.cpp",
-        "src/CommandParser.cpp",
-        "-o",
-        "mini_text_editor.exe"
-      ],
-      "group": {
-        "kind": "build",
-        "isDefault": true
-      },
-      "problemMatcher": ["$gcc"]
-    },
-    {
-      "label": "Build & Run Tests (g++)",
-      "type": "shell",
-      "command": "g++ -std=c++17 -Wall -Wextra -g -Iinclude tests/test_editor.cpp src/DoublyLinkedList.cpp src/UndoRedoStack.cpp src/Trie.cpp src/TextEditor.cpp src/CommandParser.cpp -o test_editor.exe && ./test_editor.exe",
-      "group": "test",
-      "problemMatcher": ["$gcc"]
-    }
-  ]
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Build Mini Text Editor (g++)",
+			"type": "shell",
+			"command": "g++",
+			"args": [
+				"-std=c++17",
+				"-Wall",
+				"-Wextra",
+				"-g",
+				"-Iinclude",
+				"src/main.cpp",
+				"src/DoublyLinkedList.cpp",
+				"src/UndoRedoStack.cpp",
+				"src/Trie.cpp",
+				"src/TextEditor.cpp",
+				"src/CommandParser.cpp",
+				"-o",
+				"mini_text_editor.exe"
+			],
+			"group": {
+				"kind": "build",
+				"isDefault": true
+			},
+			"problemMatcher": [
+				"$gcc"
+			]
+		},
+		{
+			"label": "Build & Run Tests (g++)",
+			"type": "shell",
+			"command": "g++ -std=c++17 -Wall -Wextra -g -Iinclude tests/test_editor.cpp src/DoublyLinkedList.cpp src/UndoRedoStack.cpp src/Trie.cpp src/TextEditor.cpp src/CommandParser.cpp -o test_editor.exe && ./test_editor.exe",
+			"group": "test",
+			"problemMatcher": [
+				"$gcc"
+			]
+		},
+		{
+			"label": "Clean rebuild Mini Text Editor",
+			"type": "shell",
+			"command": "g++",
+			"args": [
+				"-std=c++17",
+				"-Wall",
+				"-Wextra",
+				"-g",
+				"-Iinclude",
+				"src/main.cpp",
+				"src/DoublyLinkedList.cpp",
+				"src/UndoRedoStack.cpp",
+				"src/Trie.cpp",
+				"src/TextEditor.cpp",
+				"src/CommandParser.cpp",
+				"-o",
+				"mini_text_editor.exe"
+			],
+			"isBackground": false,
+			"problemMatcher": [
+				"$gcc"
+			],
+			"group": "build"
+		}
+	]
 }
