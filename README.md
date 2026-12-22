@@ -51,13 +51,13 @@ mini-text-editor/
 
 ### Option 1: Using `g++` directly (Windows / macOS / Linux)
 ```bash
-g++ -std=c++17 -Wall -Wextra -Iinclude src/main.cpp src/DoublyLinkedList.cpp src/UndoRedoStack.cpp src/Trie.cpp src/TextEditor.cpp src/CommandParser.cpp -o mini_text_editor
+g++ -std=c++17 -Wall -Wextra -Isrc src/main.cpp src/LineList.cpp src/Utils.cpp src/addLine.cpp src/editLine.cpp src/deleteLine.cpp src/history.cpp src/stack.cpp src/wordCount.cpp src/sortLines.cpp -o mini_text_editor
 ./mini_text_editor
 ```
 
 ### Run Unit Tests
 ```bash
-g++ -std=c++17 -Wall -Wextra -Iinclude tests/test_editor.cpp src/DoublyLinkedList.cpp src/UndoRedoStack.cpp src/Trie.cpp src/TextEditor.cpp src/CommandParser.cpp -o test_editor
+g++ -std=c++17 -Wall -Wextra -Isrc tests/test_editor.cpp src/LineList.cpp src/Utils.cpp src/addLine.cpp src/editLine.cpp src/deleteLine.cpp src/history.cpp src/stack.cpp src/wordCount.cpp src/sortLines.cpp -o test_editor
 ./test_editor
 ```
 

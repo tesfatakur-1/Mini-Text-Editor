@@ -5,14 +5,20 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-add_library(editor_core
-    src/DoublyLinkedList.cpp
-    src/UndoRedoStack.cpp
-    src/Trie.cpp
-    src/TextEditor.cpp
-    src/CommandParser.cpp
+set(EDITOR_SOURCES
+    src/LineList.cpp
+    src/Utils.cpp
+    src/addLine.cpp
+    src/editLine.cpp
+    src/deleteLine.cpp
+    src/history.cpp
+    src/stack.cpp
+    src/wordCount.cpp
+    src/sortLines.cpp
 )
-target_include_directories(editor_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
+
+add_library(editor_core ${EDITOR_SOURCES})
+target_include_directories(editor_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
 
 if(MSVC)
     target_compile_options(editor_core PRIVATE /W4)

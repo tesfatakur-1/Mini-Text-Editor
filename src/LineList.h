@@ -24,6 +24,7 @@ public:
     ~LineList();
 
     int size();
+    Node* getHead();              // first node, so features can walk through all lines
     void addAtEnd(string line);
     bool insertAt(int pos, string line);
     string getAt(int pos);
