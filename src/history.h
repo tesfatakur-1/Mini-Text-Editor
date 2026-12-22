@@ -16,4 +16,7 @@ void recordAction(ActionType type, int lineNo, string oldText, string newText, i
 void undo();
 void redo();
 
+// Forget all undo/redo history (used when a new file is loaded)
+void clearHistory();
+
 #endif

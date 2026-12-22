@@ -1,6 +1,6 @@
 #include <iostream>
 #include "history.h"
-#include "stack.h"
+#include "Stack.h"
 #include "LineList.h"
 using namespace std;
 
@@ -106,4 +106,9 @@ void redo() {
         cout << "Redo done (" << steps << " changes)." << endl;
     }
     lines.display();
+}
+
+void clearHistory() {
+    undoStack.clear();
+    redoStack.clear();
 }

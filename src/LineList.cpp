@@ -263,3 +263,8 @@ void LineList::setAllText(string text) {
     }
     addAtEnd(piece);                             // the last line
 }
+
+// First node of the list (NULL if the document is empty)
+Node* LineList::getHead() {
+    return head;
+}

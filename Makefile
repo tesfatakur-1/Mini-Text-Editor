@@ -1,17 +1,18 @@
 CXX = g++
 CXXFLAGS = -std=c++17 -Wall -Wextra -Wpedantic -Iinclude
+CPPFLAGS = -Isrc
 
-CORE_SRCS = src/DoublyLinkedList.cpp src/UndoRedoStack.cpp src/Trie.cpp src/TextEditor.cpp src/CommandParser.cpp
+CORE_SRCS = src/LineList.cpp src/Utils.cpp src/addLine.cpp src/editLine.cpp src/deleteLine.cpp src/history.cpp src/stack.cpp src/wordCount.cpp src/sortLines.cpp
 APP_BIN = mini_text_editor
 TEST_BIN = test_editor
 
 all: $(APP_BIN)
 
 $(APP_BIN): src/main.cpp $(CORE_SRCS)
-	$(CXX) $(CXXFLAGS) src/main.cpp $(CORE_SRCS) -o $(APP_BIN)
+	$(CXX) $(CXXFLAGS) $(CPPFLAGS) src/main.cpp $(CORE_SRCS) -o $(APP_BIN)
 
 test: tests/test_editor.cpp $(CORE_SRCS)
-	$(CXX) $(CXXFLAGS) tests/test_editor.cpp $(CORE_SRCS) -o $(TEST_BIN)
+	$(CXX) $(CXXFLAGS) $(CPPFLAGS) tests/test_editor.cpp $(CORE_SRCS) -o $(TEST_BIN)
 	./$(TEST_BIN)
 
 clean:
