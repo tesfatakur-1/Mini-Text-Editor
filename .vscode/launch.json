@@ -2,16 +2,27 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Debug Mini Text Editor",
-      "type": "cppdbg",
+      "name": "Run Benchmark",
+      "type": "cppvsdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/mini_text_editor.exe",
+      "args": ["--benchmark"],
+      "stopAtEntry": false,
+      "cwd": "${workspaceFolder}",
+      "environment": [],
+      "console": "integratedTerminal",
+      "preLaunchTask": "Build Mini Text Editor (g++)"
+    },
+    {
+      "name": "Run Mini Text Editor",
+      "type": "cppvsdbg",
       "request": "launch",
       "program": "${workspaceFolder}/mini_text_editor.exe",
       "args": [],
       "stopAtEntry": false,
       "cwd": "${workspaceFolder}",
       "environment": [],
-      "externalConsole": false,
-      "MIMode": "gdb",
+      "console": "integratedTerminal",
       "preLaunchTask": "Build Mini Text Editor (g++)"
     }
   ]

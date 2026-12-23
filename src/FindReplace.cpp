@@ -178,12 +178,21 @@ static bool replaceInLine(int lineNo, string word, string newWord, bool ignoreCa
     return true;
 }
 
-// replace the word in EVERY line that contains it (one undo brings all of them back)
-static void replaceInAllLines(string word, string newWord, bool ignoreCase) {
+int findWordInDocument(const string& word, bool ignoreCase) {
+    int totalMatches = 0;
+    Node* current = lines.getHead();
+    while (current != NULL) {
+        totalMatches += countMatches(current->text, word, ignoreCase);
+        current = current->next;
+    }
+    return totalMatches;
+}
+
+int replaceAllInDocument(const string& word, const string& newWord, bool ignoreCase, int& changedLines) {
     int group = newGroupId();
     int lineNo = 1;
     int replaced = 0;
-    int changedLines = 0;
+    changedLines = 0;
 
     Node* current = lines.getHead();
     while (current != NULL) {
@@ -199,6 +208,13 @@ static void replaceInAllLines(string word, string newWord, bool ignoreCase) {
         current = current->next;
         lineNo++;
     }
+    return replaced;
+}
+
+// replace the word in EVERY line that contains it (one undo brings all of them back)
+static void replaceInAllLines(string word, string newWord, bool ignoreCase) {
+    int changedLines = 0;
+    int replaced = replaceAllInDocument(word, newWord, ignoreCase, changedLines);
 
     cout << "Replaced " << replaced << " time(s) in " << changedLines << " line(s)." << endl;
     lines.display();

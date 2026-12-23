@@ -59,10 +59,9 @@ static void applyRedo(Action a) {
     }
 }
 
-void undo() {
+int undoSilent() {
     if (undoStack.isEmpty()) {
-        cout << "Nothing to undo." << endl;
-        return;
+        return 0;
     }
 
     int group = undoStack.top().groupId;
@@ -75,19 +74,12 @@ void undo() {
         redoStack.push(a);   // keep it so that redo is possible
         steps++;
     }
-
-    if (steps == 1) {
-        cout << "Undo done." << endl;
-    } else {
-        cout << "Undo done (" << steps << " changes)." << endl;
-    }
-    lines.display();
+    return steps;
 }
 
-void redo() {
+int redoSilent() {
     if (redoStack.isEmpty()) {
-        cout << "Nothing to redo." << endl;
-        return;
+        return 0;
     }
 
     int group = redoStack.top().groupId;
@@ -98,6 +90,30 @@ void redo() {
         applyRedo(a);
         undoStack.push(a);   // it can be undone again
         steps++;
+    }
+    return steps;
+}
+
+void undo() {
+    int steps = undoSilent();
+    if (steps == 0) {
+        cout << "Nothing to undo." << endl;
+        return;
+    }
+
+    if (steps == 1) {
+        cout << "Undo done." << endl;
+    } else {
+        cout << "Undo done (" << steps << " changes)." << endl;
+    }
+    lines.display();
+}
+
+void redo() {
+    int steps = redoSilent();
+    if (steps == 0) {
+        cout << "Nothing to redo." << endl;
+        return;
     }
 
     if (steps == 1) {

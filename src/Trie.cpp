@@ -67,7 +67,9 @@ void Trie::collect(TrieNode* node, string word, string results[], int maxResults
         found++;
     }
     for (int i = 0; i < 26; i++) {
-        collect(node->children[i], word + (char)('a' + i), results, maxResults);
+        if (node->children[i] != NULL) {             // only follow letters that really exist
+            collect(node->children[i], word + (char)('a' + i), results, maxResults);
+        }
     }
 }
 

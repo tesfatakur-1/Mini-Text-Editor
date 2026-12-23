@@ -3,40 +3,60 @@
 	"tasks": [
 		{
 			"label": "Build Mini Text Editor (g++)",
-			"type": "shell",
+			"type": "cppbuild",
 			"command": "g++",
 			"args": [
 				"-std=c++17",
+				"-O2",
 				"-Wall",
 				"-Wextra",
 				"-g",
-				"-Isrc",
-				"src/main.cpp",
-				"src/LineList.cpp",
-				"src/Utils.cpp",
-				"src/addLine.cpp",
-				"src/editLine.cpp",
-				"src/deleteLine.cpp",
-				"src/history.cpp",
-				"src/stack.cpp",
-				"src/wordCount.cpp",
-				"src/sortLines.cpp",
+				"-I${workspaceFolder}/src",
+				"${workspaceFolder}/src/main.cpp",
+				"${workspaceFolder}/src/LineList.cpp",
+				"${workspaceFolder}/src/Utils.cpp",
+				"${workspaceFolder}/src/addLine.cpp",
+				"${workspaceFolder}/src/editLine.cpp",
+				"${workspaceFolder}/src/deleteLine.cpp",
+				"${workspaceFolder}/src/history.cpp",
+				"${workspaceFolder}/src/stack.cpp",
+				"${workspaceFolder}/src/wordCount.cpp",
+				"${workspaceFolder}/src/sortLines.cpp",
+				"${workspaceFolder}/src/Autocomplete.cpp",
+				"${workspaceFolder}/src/FindReplace.cpp",
+				"${workspaceFolder}/src/saveLoad.cpp",
+				"${workspaceFolder}/src/Trie.cpp",
+				"${workspaceFolder}/src/datasetGenerator.cpp",
+				"${workspaceFolder}/src/benchmark.cpp",
 				"-o",
-				"mini_text_editor.exe"
+				"${workspaceFolder}/mini_text_editor.exe"
 			],
+			"options": {
+				"cwd": "${workspaceFolder}"
+			},
 			"group": {
 				"kind": "build",
 				"isDefault": true
 			},
 			"problemMatcher": [
 				"$gcc"
-			]
+			],
+			"detail": "Build Mini Text Editor with g++"
 		},
 		{
 			"label": "Build & Run Tests (g++)",
 			"type": "shell",
-			"command": "g++ -std=c++17 -Wall -Wextra -g -Isrc tests/test_editor.cpp src/LineList.cpp src/Utils.cpp src/addLine.cpp src/editLine.cpp src/deleteLine.cpp src/history.cpp src/stack.cpp src/wordCount.cpp src/sortLines.cpp -o test_editor.exe && ./test_editor.exe",
+			"command": "g++ -std=c++17 -Wall -Wextra -g -Isrc tests/test_editor.cpp src/LineList.cpp src/Utils.cpp src/addLine.cpp src/editLine.cpp src/deleteLine.cpp src/history.cpp src/stack.cpp src/wordCount.cpp src/sortLines.cpp src/Autocomplete.cpp src/FindReplace.cpp src/saveLoad.cpp src/Trie.cpp src/datasetGenerator.cpp src/benchmark.cpp -o test_editor.exe; if ($LASTEXITCODE -eq 0) { ./test_editor.exe }",
 			"group": "test",
+			"problemMatcher": [
+				"$gcc"
+			]
+		},
+		{
+			"label": "Build & Run Benchmark (g++)",
+			"type": "shell",
+			"command": "g++ -std=c++17 -O2 -Wall -Wextra -Isrc src/main.cpp src/LineList.cpp src/Utils.cpp src/addLine.cpp src/editLine.cpp src/deleteLine.cpp src/history.cpp src/stack.cpp src/wordCount.cpp src/sortLines.cpp src/Autocomplete.cpp src/FindReplace.cpp src/saveLoad.cpp src/Trie.cpp src/datasetGenerator.cpp src/benchmark.cpp -o mini_text_editor.exe; if ($LASTEXITCODE -eq 0) { ./mini_text_editor.exe --benchmark }",
+			"group": "build",
 			"problemMatcher": [
 				"$gcc"
 			]
@@ -47,23 +67,33 @@
 			"command": "g++",
 			"args": [
 				"-std=c++17",
+				"-O2",
 				"-Wall",
 				"-Wextra",
 				"-g",
-				"-Isrc",
-				"src/main.cpp",
-				"src/LineList.cpp",
-				"src/Utils.cpp",
-				"src/addLine.cpp",
-				"src/editLine.cpp",
-				"src/deleteLine.cpp",
-				"src/history.cpp",
-				"src/stack.cpp",
-				"src/wordCount.cpp",
-				"src/sortLines.cpp",
+				"-I${workspaceFolder}/src",
+				"${workspaceFolder}/src/main.cpp",
+				"${workspaceFolder}/src/LineList.cpp",
+				"${workspaceFolder}/src/Utils.cpp",
+				"${workspaceFolder}/src/addLine.cpp",
+				"${workspaceFolder}/src/editLine.cpp",
+				"${workspaceFolder}/src/deleteLine.cpp",
+				"${workspaceFolder}/src/history.cpp",
+				"${workspaceFolder}/src/stack.cpp",
+				"${workspaceFolder}/src/wordCount.cpp",
+				"${workspaceFolder}/src/sortLines.cpp",
+				"${workspaceFolder}/src/Autocomplete.cpp",
+				"${workspaceFolder}/src/FindReplace.cpp",
+				"${workspaceFolder}/src/saveLoad.cpp",
+				"${workspaceFolder}/src/Trie.cpp",
+				"${workspaceFolder}/src/datasetGenerator.cpp",
+				"${workspaceFolder}/src/benchmark.cpp",
 				"-o",
-				"mini_text_editor.exe"
+				"${workspaceFolder}/mini_text_editor.exe"
 			],
+			"options": {
+				"cwd": "${workspaceFolder}"
+			},
 			"isBackground": false,
 			"problemMatcher": [
 				"$gcc"

@@ -2,7 +2,7 @@ CXX = g++
 CXXFLAGS = -std=c++17 -Wall -Wextra -Wpedantic -Iinclude
 CPPFLAGS = -Isrc
 
-CORE_SRCS = src/LineList.cpp src/Utils.cpp src/addLine.cpp src/editLine.cpp src/deleteLine.cpp src/history.cpp src/stack.cpp src/wordCount.cpp src/sortLines.cpp
+CORE_SRCS = src/LineList.cpp src/Utils.cpp src/addLine.cpp src/editLine.cpp src/deleteLine.cpp src/history.cpp src/stack.cpp src/wordCount.cpp src/sortLines.cpp src/Autocomplete.cpp src/FindReplace.cpp src/saveLoad.cpp src/Trie.cpp src/datasetGenerator.cpp src/benchmark.cpp
 APP_BIN = mini_text_editor
 TEST_BIN = test_editor
 

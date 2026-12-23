@@ -23,8 +23,8 @@ static const string builtInWords[] = {
     "simple", "easy", "test"
 };
 
-// Add every word of a text to the trie (words = groups of letters)
-static void addWordsOf(string text) {
+// Add every word of a text to a target trie (words = groups of letters)
+static void addWordsOfTo(Trie& targetTrie, string text) {
     string word = "";
     for (size_t i = 0; i <= text.length(); i++) {
         char c = (i < text.length()) ? text[i] : ' ';
@@ -32,27 +32,32 @@ static void addWordsOf(string text) {
             word = word + (char)tolower((unsigned char)c);
         } else {
             if (word.length() >= 2) {
-                wordTrie.insert(word);
+                targetTrie.insert(word);
             }
             word = "";
         }
     }
 }
 
-// Rebuild the trie: built-in words + every word of the document
-static void buildTrie() {
-    wordTrie.clear();
+// Populate a trie: built-in words + every word of the document
+void buildTrieFromDocument(Trie& targetTrie) {
+    targetTrie.clear();
 
     int total = sizeof(builtInWords) / sizeof(builtInWords[0]);
     for (int i = 0; i < total; i++) {
-        wordTrie.insert(builtInWords[i]);
+        targetTrie.insert(builtInWords[i]);
     }
 
     Node* current = lines.getHead();         // walk through all lines once
     while (current != NULL) {
-        addWordsOf(current->text);
+        addWordsOfTo(targetTrie, current->text);
         current = current->next;
     }
+}
+
+// Rebuild the global trie from the current document
+static void buildTrie() {
+    buildTrieFromDocument(wordTrie);
 }
 
 // Find and print up to 10 suggestions. Returns how many were found.

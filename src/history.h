@@ -16,6 +16,10 @@ void recordAction(ActionType type, int lineNo, string oldText, string newText, i
 void undo();
 void redo();
 
+// Non-printing undo/redo helpers for programmatic use and benchmarking
+int undoSilent();
+int redoSilent();
+
 // Forget all undo/redo history (used when a new file is loaded)
 void clearHistory();
 

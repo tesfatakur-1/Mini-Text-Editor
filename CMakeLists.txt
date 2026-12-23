@@ -15,6 +15,12 @@ set(EDITOR_SOURCES
     src/stack.cpp
     src/wordCount.cpp
     src/sortLines.cpp
+    src/Autocomplete.cpp
+    src/FindReplace.cpp
+    src/saveLoad.cpp
+    src/Trie.cpp
+    src/datasetGenerator.cpp
+    src/benchmark.cpp
 )
 
 add_library(editor_core ${EDITOR_SOURCES})
